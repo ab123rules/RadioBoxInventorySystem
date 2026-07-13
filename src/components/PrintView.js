@@ -67,9 +67,6 @@ export default function PrintView({ box, boxes, printMode }) {
 
   const count = box.items.length;
   const useTwoColumns = count >= 24;
-  const splitIndex = Math.ceil(count / 2);
-  const firstColumnItems = box.items.slice(0, splitIndex);
-  const secondColumnItems = box.items.slice(splitIndex);
 
   function renderBoxTable(items, keyPrefix) {
     return (
@@ -92,17 +89,24 @@ export default function PrintView({ box, boxes, printMode }) {
     );
   }
 
+  function renderAllItemsTable() {
+    return renderBoxTable(box.items, "all-items");
+  }
+
   return (
     <div className="print-view print-view-box">
       <h1 className="print-box-name">{box.name}</h1>
       {count === 0 ? (
         <div className="print-empty">No items in this box</div>
       ) : (
-        <div className={`print-box-tables${useTwoColumns ? " print-box-tables-two-columns" : ""}`}>
-          {renderBoxTable(firstColumnItems, "col-a")}
-          {useTwoColumns && secondColumnItems.length > 0 &&
-            renderBoxTable(secondColumnItems, "col-b")}
-        </div>
+        useTwoColumns ? (
+          <div className="print-box-tables print-box-tables-two-columns">
+            {renderBoxTable(box.items.slice(0, Math.ceil(count / 2)), "col-a")}
+            {renderBoxTable(box.items.slice(Math.ceil(count / 2)), "col-b")}
+          </div>
+        ) : (
+          <div className="print-box-tables">{renderAllItemsTable()}</div>
+        )
       )}
     </div>
   );
