@@ -1,0 +1,548 @@
+/*
+  index.css
+  ---------
+  Single stylesheet for the whole app, split into three sections:
+    1. Reset + base typography (Apple HIG inspired: system font stack,
+       generous whitespace, neutral palette, one accent color)
+    2. On-screen component styles (header, forms, box grid, cards, items)
+    3. Print styles (@media print) that isolate a single box's content
+       for a clean A4 printout, hiding all normal UI chrome
+
+  Design tokens (kept as CSS variables so they're defined once):
+    --color-accent   : the one accent color, a clean blue
+    --color-bg       : page background, white
+    --color-surface  : card background, white
+    --color-border   : subtle border gray
+    --color-text     : primary text, near-black
+    --color-text-dim : secondary/lighter text, mid gray
+*/
+
+:root {
+  --color-accent: #0071e3;
+  --color-accent-hover: #0068d1;
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f5f5f7;
+  --color-border: #d2d2d7;
+  --color-text: #1d1d1f;
+  --color-text-dim: #6e6e73;
+  --color-danger: #d70015;
+  --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "system-ui", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --radius: 12px;
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+/* -------------------------------------------------------------- */
+/* Layout                                                          */
+/* -------------------------------------------------------------- */
+
+.app-chrome {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 52px 24px 96px;
+}
+
+.app-header {
+  position: relative;
+  margin-bottom: 40px;
+}
+
+.app-header-copy {
+  text-align: center;
+}
+
+.app-header h1 {
+  font-size: 42px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 8px;
+}
+
+.app-subtitle {
+  color: var(--color-text-dim);
+  font-size: 17px;
+  margin: 0;
+}
+
+.app-master-print-button {
+  position: absolute;
+  right: 0;
+  top: 0;
+  white-space: nowrap;
+}
+
+/* -------------------------------------------------------------- */
+/* Shared form controls                                            */
+/* -------------------------------------------------------------- */
+
+.text-input {
+  font-size: 15px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.text-input:focus {
+  border-color: var(--color-accent);
+}
+
+.primary-button,
+.secondary-button,
+.danger-button {
+  font-size: 14px;
+  font-weight: 500;
+  padding: 9px 18px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.primary-button {
+  background: var(--color-accent);
+  color: #ffffff;
+}
+
+.primary-button:hover {
+  background: var(--color-accent-hover);
+}
+
+.secondary-button {
+  background: var(--color-surface-alt);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.secondary-button:hover {
+  background: #ececee;
+}
+
+.danger-button {
+  background: transparent;
+  color: var(--color-danger);
+  border-color: var(--color-border);
+}
+
+.danger-button:hover {
+  background: rgba(215, 0, 21, 0.06);
+}
+
+.delete-button {
+  background: none;
+  border: none;
+  color: var(--color-text-dim);
+  font-size: 13px;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.delete-button:hover {
+  color: var(--color-danger);
+}
+
+.empty-state {
+  color: var(--color-text-dim);
+  font-size: 14px;
+  text-align: center;
+  padding: 16px 0;
+}
+
+/* -------------------------------------------------------------- */
+/* Add-box form                                                    */
+/* -------------------------------------------------------------- */
+
+.add-box-form {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 48px;
+}
+
+.add-box-form .text-input {
+  width: 280px;
+}
+
+/* -------------------------------------------------------------- */
+/* Box grid + card                                                 */
+/* -------------------------------------------------------------- */
+
+.box-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.box-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.box-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.box-name-button {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+  cursor: pointer;
+  text-align: left;
+  line-height: 1.05;
+}
+
+.box-name-input {
+  font-size: 26px;
+  font-weight: 700;
+  min-width: 160px;
+}
+
+.box-card-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* -------------------------------------------------------------- */
+/* Item list + row                                                 */
+/* -------------------------------------------------------------- */
+
+.item-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.item-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: var(--color-surface-alt);
+}
+
+.item-row-name {
+  flex: 1;
+  min-width: 0;
+}
+
+.item-name-button {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 14px;
+  color: var(--color-text);
+  cursor: pointer;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.item-row-quantity {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.qty-button {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qty-button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.qty-button:not(:disabled):hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.qty-input {
+  width: 64px;
+  text-align: center;
+  font-size: 14px;
+  padding: 5px 4px;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+/* -------------------------------------------------------------- */
+/* Add-item form                                                   */
+/* -------------------------------------------------------------- */
+
+.add-item-form {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.add-item-form .text-input {
+  flex: 1;
+}
+
+.add-item-main {
+  flex: 1 1 180px;
+}
+
+.add-item-quantity {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.add-item-qty-input {
+  width: 68px;
+}
+
+/* -------------------------------------------------------------- */
+/* Print view -- hidden on screen, shown only in @media print       */
+/* -------------------------------------------------------------- */
+
+.print-view {
+  display: none;
+}
+
+@media print {
+  /* Hide the entire normal app UI: header, forms, all box cards. */
+  .app-chrome {
+    display: none;
+  }
+
+  /* Reveal the print-only layout for the single queued box. */
+  .print-view {
+    display: block;
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    padding: 18mm 12mm 14mm;
+    font-family: "Aptos", "Segoe UI", "Calibri", Arial, sans-serif;
+    color: #000;
+  }
+
+  .print-box-name {
+    text-align: center;
+    font-size: 54px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin: 9mm 0 26mm;
+    text-decoration: underline;
+    text-decoration-thickness: 1.2px;
+    text-underline-offset: 3.2mm;
+  }
+
+  .print-master-title {
+    text-align: center;
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 9mm 0 16mm;
+  }
+
+  .print-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+    font-size: 13px;
+  }
+
+  .print-table thead {
+    display: table-header-group;
+  }
+
+  .print-table th,
+  .print-table td {
+    text-align: left;
+    vertical-align: top;
+    padding: 2.8mm 3.1mm;
+    break-inside: avoid;
+  }
+
+  .print-table th {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #000;
+    border-bottom: 1.2px solid #333;
+    font-weight: 700;
+  }
+
+  .print-table tbody tr {
+    break-inside: avoid;
+  }
+
+  .print-table tbody tr:nth-child(odd) {
+    background: #ffffff;
+  }
+
+  .print-table tbody tr:nth-child(even) {
+    background: #f0f0f0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    color-adjust: exact;
+  }
+
+  .print-master-table td:first-child,
+  .print-master-table th:first-child,
+  .print-box-table td:first-child,
+  .print-box-table th:first-child {
+    border-right: 1.2px solid #777;
+  }
+
+  .print-box-table .print-col-qty,
+  .print-box-table .print-qty-cell {
+    width: 8ch;
+  }
+
+  .print-box-table .print-col-item {
+    width: auto;
+  }
+
+  .print-master-table .print-col-box {
+    width: 24%;
+  }
+
+  .print-master-table .print-col-item {
+    width: 76%;
+  }
+
+  .print-box-cell,
+  .print-empty-item {
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  .print-qty-cell {
+    width: 8ch;
+    white-space: nowrap;
+    text-align: center;
+    font-weight: 700;
+    font-size: 17px;
+  }
+
+  .print-empty-cell {
+    font-size: 16px;
+    color: #555;
+  }
+
+  .print-empty {
+    font-size: 18px;
+    color: #555;
+    text-align: center;
+    padding: 10mm 0 0;
+  }
+
+  .print-view-box {
+    page-break-inside: avoid;
+  }
+
+  .print-box-tables {
+    display: grid;
+    gap: 3mm;
+  }
+
+  .print-box-tables-two-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 6mm;
+    align-content: start;
+  }
+
+  .print-box-table {
+    break-inside: avoid;
+  }
+
+  .print-box-table th,
+  .print-box-table td {
+    padding-top: 2.4mm;
+    padding-bottom: 2.4mm;
+  }
+
+  .print-item-cell,
+  .print-summary-cell {
+    font-family: Consolas, "Courier New", monospace;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1.35;
+  }
+
+  .print-item-cell {
+    padding-left: 1.4ch;
+  }
+
+  .print-summary-cell {
+    padding-left: 1.2ch;
+  }
+
+  .print-item:nth-child(even) {
+    background: #f5f5f7;
+  }
+
+  .print-item:nth-child(odd) {
+    background: transparent;
+  }
+
+  .print-item {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    padding: 6px 8px;
+    border-radius: 6px;
+  }
+
+  /* Standard print hygiene: no page-breaking mid-item, one clean page. */
+  @page {
+    size: A4;
+    margin: 0;
+  }
+}
